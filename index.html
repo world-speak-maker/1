@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldSpeak | Master Languages the Smart Way</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4834D4;
+            --accent: #FF6B6B;
+            --bg-light: #f8faff;
+            --text-light: #2d3436;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark-mode {
+            --bg-light: #0f172a;
+            --text-light: #f8fafc;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* --- Preloader --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-text {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.2; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.2; transform: scale(0.9); }
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 1000;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after { width: 100%; }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .mode-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(108, 99, 255, 0.1), rgba(72, 52, 212, 0.1)), 
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .badge {
+            background: var(--card-bg);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge:nth-child(2) { animation-delay: 0.5s; }
+        .badge:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 800;
+        }
+
+        /* --- Courses --- */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
+            border-color: var(--primary);
+        }
+
+        .course-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .level-tag {
+            font-size: 0.8rem;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Practice Section (Quiz & Flip Card) --- */
+        .practice-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .flip-card {
+            background: transparent;
+            width: 100%;
+            height: 300px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 24px;
+            border: 2px dashed var(--primary);
+            background: var(--card-bg);
+        }
+
+        .flip-card-back {
+            background: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .quiz-box {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            margin: 10px 0;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .quiz-option:hover {
+            background: rgba(108, 99, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        .quiz-option.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* --- Progress Tracker --- */
+        .progress-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* --- Contact --- */
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.5);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(108, 99, 255, 0.2);
+        }
+
+        .btn-glow {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 5rem 10% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-links h4 { margin-bottom: 1.5rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 0.8rem; }
+        .footer-links ul li a { color: #94a3b8; text-decoration: none; transition: 0.3s; }
+        .footer-links ul li a:hover { color: white; padding-left: 5px; }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+            .practice-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-text">WorldSpeak...</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-globe-americas"></i> WorldSpeak
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#progress">Progress</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <span class="mode-toggle" id="dark-toggle"><i class="fas fa-moon"></i></span>
+            <a href="mailto:support@worldspeak.com" style="text-decoration: none; color: inherit; font-size: 0.8rem; font-weight: 600;" class="hide-mobile">support@worldspeak.com</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 id="typewriter">Master Languages the Smart Way</h1>
+        <p>Your journey to fluency starts here. Engage with interactive lessons, track your growth, and speak with confidence.</p>
+        <div class="hero-badges">
+            <div class="badge"><i class="fas fa-robot"></i> AI-Powered Learning</div>
+            <div class="badge"><i class="fas fa-calendar-check"></i> Daily Practice</div>
+            <div class="badge"><i class="fas fa-chart-line"></i> Beginner to Advanced</div>
+        </div>
+        <div class="cta-btns">
+            <a href="#courses" class="btn btn-primary">Start Learning</a>
+            <a href="#practice" class="btn btn-outline">Take a Quiz</a>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <h2 class="section-title">Popular Courses</h2>
+        <div class="courses-grid">
+            <!-- English -->
+            <div class="course-card">
+                <i class="fas fa-flag-usa"></i>
+                <h3>English</h3>
+                <span class="level-tag">Advanced</span>
+                <p>Master business and conversational English with native-level fluency.</p>
+                <button class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;">Start Course</button>
+            </div>
+            <!-- Spanish -->
+            <div class="course-card">
+                <i class="fas fa-flag"></i>
+                <h3>Spanish</h3>
+                <span class="level-tag">Intermediate</span>
+                <p>Learn the language of Cervantes through immersive storytelling.</p>
+                <button class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;">Start Course</button>
+            </div>
+            <!-- French -->
+            <div class="course-card">
+                <i class="fas fa-landmark"></i>
+                <h3>French</h3>
+                <span class="level-tag">Beginner</span>
+                <p>Start your journey into the language of love and culture.</p>
+                <button class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;">Start Course</button>
+            </div>
+            <!-- Arabic -->
+            <div class="course-card">
+                <i class="fas fa-mosque"></i>
+                <h3>Arabic</h3>
+                <span class="level-tag">Beginner</span>
+                <p>Explore the rich script and vocabulary of the Arab world.</p>
+                <button class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;">Start Course</button>
+            </div>
+            <!-- German -->
+            <div class="course-card">
+                <i class="fas fa-beer"></i>
+                <h3>German</h3>
+                <span class="level-tag">Intermediate</span>
+                <p>Understand the grammar and logic of the German language.</p>
+                <button class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;">Start Course</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" style="background: rgba(108, 99, 255, 0.03);">
+        <h2 class="section-title">Practice & Exercises</h2>
+        <div class="practice-container">
+            <div class="vocabulary">
+                <h3>Vocabulary Flashcards</h3>
+                <p style="margin-bottom: 2rem;">Hover to reveal the translation!</p>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h2 style="font-size: 3rem;">Apple</h2>
+                            <p>(Noun)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h2 style="font-size: 3rem;">Pomme</h2>
+                            <p>French</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-box">
+                <h3>Daily Quiz</h3>
+                <p style="margin-bottom: 1.5rem;">What is the French word for <strong>"Apple"</strong>?</p>
+                <div class="quiz-option" onclick="handleQuiz(this, true)">
+                    Pomme <i class="fas fa-circle-question"></i>
+                </div>
+                <div class="quiz-option" onclick="handleQuiz(this, false)">
+                    Orange <i class="fas fa-circle-question"></i>
+                </div>
+                <div class="quiz-option" onclick="handleQuiz(this, false)">
+                    Banane <i class="fas fa-circle-question"></i>
+                </div>
+                <div id="quiz-feedback" style="margin-top: 1rem; font-weight: 700;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section id="progress">
+        <h2 class="section-title">Your Progress</h2>
+        <div class="progress-dashboard">
+            <div class="stat-card">
+                <i class="fas fa-fire" style="font-size: 2.5rem; color: #e67e22; margin-bottom: 1rem;"></i>
+                <h3>15 Day Streak</h3>
+                <p>Keep going, you're on fire!</p>
+            </div>
+            <div class="stat-card">
+                <h3>English Mastery</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-fill" data-width="70%"></div>
+                </div>
+                <p>70% Completed</p>
+            </div>
+            <div class="stat-card">
+                <h3>French Mastery</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-fill" data-width="40%"></div>
+                </div>
+                <p>40% Completed</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy" style="font-size: 2.5rem; color: #f1c40f; margin-bottom: 1rem;"></i>
+                <h3>12 Lessons</h3>
+                <p>Total lessons completed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: rgba(108, 99, 255, 0.03);">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-content">
+            <form id="contactForm" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>How can we help?</label>
+                    <textarea rows="5" placeholder="I'd like to learn about corporate plans..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-glow btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo"><i class="fas fa-globe-americas"></i> WorldSpeak</div>
+                <p style="color: #94a3b8; line-height: 1.6;">Breaking language barriers through technology and interactive learning. Join 1M+ students worldwide.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#practice">Practice</a></li>
+                    <li><a href="#progress">Progress</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Get the latest tips on language learning.</p>
+                <input type="email" placeholder="Enter email" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: none; margin-bottom: 0.5rem;">
+                <button class="btn btn-primary" style="width: 100%; padding: 0.8rem;">Subscribe</button>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 WorldSpeak - Learn Smarter. Built with ❤️ for Global Communication.
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('preloader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+            
+            // Trigger progress bar animation
+            const progressFills = document.querySelectorAll('.progress-fill');
+            progressFills.forEach(fill => {
+                fill.style.width = fill.getAttribute('data-width');
+            });
+        });
+
+        // Dark/Light Mode Toggle
+        const darkToggle = document.getElementById('dark-toggle');
+        const body = document.body;
+        darkToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const icon = darkToggle.querySelector('i');
+            if(body.classList.contains('dark-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Quiz Logic
+        function handleQuiz(element, isCorrect) {
+            const feedback = document.getElementById('quiz-feedback');
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.classList.remove('correct'));
+            
+            if(isCorrect) {
+                element.classList.add('correct');
+                feedback.innerHTML = "🎉 Correct! 'Pomme' is Apple.";
+                feedback.style.color = "#27ae60";
+            } else {
+                feedback.innerHTML = "❌ Try again!";
+                feedback.style.color = "#e74c3c";
+            }
+        }
+
+        // Typewriter Effect
+        const text = "Master Languages the Smart Way";
+        let index = 0;
+        const typewriterEl = document.getElementById('typewriter');
+
+        function playTypewriter() {
+            if (index < text.length) {
+                typewriterEl.innerHTML = text.substring(0, index + 1) + '<span style="color:var(--primary)">|</span>';
+                index++;
+                setTimeout(playTypewriter, 100);
+            } else {
+                typewriterEl.innerHTML = text;
+            }
+        }
+        
+        // Start typewriter after preloader
+        setTimeout(playTypewriter, 1000);
+
+        // Sticky Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0.5rem 5%';
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.padding = '1rem 5%';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
